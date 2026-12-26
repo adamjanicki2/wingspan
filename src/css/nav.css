@@ -1,0 +1,4 @@
+nav {
+  top: 0;
+  transition: all var(--aui-transition) ease-in-out;
+}

@@ -2,15 +2,14 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
 import eslint from "vite-plugin-eslint";
-import svgr from "vite-plugin-svgr";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
-    svgr(),
-    eslint({ lintOnStart: true, include: ["src/**/*.{ts,tsx}"] }),
+    command === "serve" &&
+      eslint({ lintOnStart: true, include: ["src/**/*.{ts,tsx}"] }),
   ],
-  base: "/react-skeleton/",
+  base: "/wingspan/",
   resolve: {
     alias: {
       src: path.resolve(__dirname, "src"),
@@ -22,4 +21,4 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-});
+}));

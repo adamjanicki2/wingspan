@@ -1,19 +1,16 @@
-import { Route, Router, Routes } from "@adamjanicki/ui";
+import { ui } from "@adamjanicki/ui";
 import Footer from "src/components/Footer";
 import Nav from "src/components/Nav";
-import About from "src/pages/About";
-import Home from "src/pages/Home";
-import NotFound from "src/pages/NotFound";
+import Scorecard from "src/components/Scorecard";
 
 export default function App() {
   return (
-    <Router basename="/react-skeleton">
+    <>
       <Nav />
-      <Routes fallback={<NotFound />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about/" element={<About />} />
-      </Routes>
+      <ui.main vfx={{ paddingX: "s" }}>
+        <Scorecard />
+      </ui.main>
       <Footer />
-    </Router>
+    </>
   );
 }

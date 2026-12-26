@@ -1,15 +1,7 @@
-body {
-  overflow-x: hidden;
+html {
+  scroll-behavior: smooth;
 }
 
-p {
-  line-height: 1.5;
-}
-
-.page-title-text {
-  font-size: calc(28px + 1vw);
-}
-
-.bordering {
-  border: 2px solid red;
+main {
+  min-height: 100vh;
 }

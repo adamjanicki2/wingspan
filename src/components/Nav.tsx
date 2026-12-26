@@ -1,60 +1,39 @@
-import "src/components/nav.css";
+import "src/css/nav.css";
 
 import {
-  Box,
-  Link,
-  TripleFade as Hamburger,
+  Icon,
   ui,
   UnstyledLink,
+  useMediaQuery,
+  useScroll,
 } from "@adamjanicki/ui";
-import { type ReactNode, useState } from "react";
+import { architect } from "@adamjanicki/ui/icons";
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
+  const compact = useMediaQuery({ query: "(max-width: 820px)" });
+  const { scrollY } = useScroll();
+  const scrolled = scrollY >= 120;
 
   return (
-    <ui.nav vfx={{ paddingY: "s", paddingX: "l" }}>
-      <Box
-        vfx={{ axis: "x", align: "center", justify: "between" }}
-        className="bar-container"
+    <ui.nav
+      vfx={{
+        axis: "x",
+        pos: "fixed",
+        width: "full",
+        z: "nav",
+        paddingX: compact ? "xl" : "xxl",
+        paddingY: scrolled ? "s" : "m",
+        backgroundColor: scrolled ? "default" : "transparent",
+        shadow: scrolled ? "floating" : "none",
+      }}
+    >
+      <UnstyledLink
+        vfx={{ axis: "x", align: "center" }}
+        to="#root"
+        aria-label="Back to top"
       >
-        <UnstyledLink
-          className="nav-title"
-          to="/"
-          onClick={() => setOpen(false)}
-        >
-          React Skeleton
-        </UnstyledLink>
-        <Box className="mobile">
-          <Hamburger open={open} onClick={() => setOpen((prev) => !prev)} />
-        </Box>
-      </Box>
-      <Box
-        className="desktop navlink-container"
-        // force display to be open on mobile when hamburger is toggled
-        style={open ? { display: "flex" } : undefined}
-      >
-        <Navlink to="/" onClick={() => setOpen(false)}>
-          Home
-        </Navlink>
-        <Navlink to="/about/" onClick={() => setOpen(false)}>
-          About
-        </Navlink>
-      </Box>
+        <Icon icon={architect} size="l" />
+      </UnstyledLink>
     </ui.nav>
   );
 }
-
-type NavlinkProps = {
-  to: string;
-  children: ReactNode;
-  onClick: () => void;
-};
-
-const Navlink = (props: NavlinkProps) => (
-  <Link
-    vfx={{ width: "full", fontWeight: 5, color: "default" }}
-    style={{ whiteSpace: "nowrap" }}
-    {...props}
-  />
-);

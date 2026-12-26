@@ -1,0 +1,44 @@
+.scorecard {
+  max-width: 960px;
+  color: #213e34;
+}
+
+.scoresheet {
+  --aui-default-border: #294d3b42;
+  --aui-color-default: #385545;
+  --aui-static-background: #fff5;
+  background:
+    radial-gradient(ellipse at 12% 16%, #99dcbacf, transparent 65%),
+    radial-gradient(ellipse at 58% 90%, #f8edacbd, transparent 60%),
+    linear-gradient(125deg, #daf0da, #fffdf1 80%);
+}
+
+.scoresheet table {
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.scoresheet .group {
+  width: var(--aui-xl);
+}
+
+.scoresheet .category {
+  width: clamp(110px, 22vw, 200px);
+}
+
+.group-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.scoresheet input::placeholder {
+  color: #496357;
+}
+
+.scoresheet input:focus {
+  background: #fffc;
+  outline: 2px solid #306b52;
+  outline-offset: -2px;
+}
