@@ -1,5 +1,6 @@
 import "src/css/scorecard.css";
 
+import { createStore, persist } from "@adamjanicki/store";
 import {
   Alert,
   Box,
@@ -10,7 +11,6 @@ import {
   useMediaQuery,
 } from "@adamjanicki/ui";
 import { award, minus, plus } from "@adamjanicki/ui/icons";
-import { useState } from "react";
 
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 5;
@@ -41,6 +41,19 @@ type Player = {
   scores: Partial<Record<Category, string>>;
 };
 
+const useRuleset = createStore<Ruleset>({
+  init: "Oceania",
+  plugins: [persist({ key: "wingspan.ruleset", storage: "local" })],
+});
+const usePlayerCount = createStore({
+  init: 4,
+  plugins: [persist({ key: "wingspan.playerCount", storage: "local" })],
+});
+const usePlayers = createStore<Player[]>({
+  init: Array.from({ length: MAX_PLAYERS }, () => ({ name: "", scores: {} })),
+  plugins: [persist({ key: "wingspan.players", storage: "local" })],
+});
+
 export default function Scorecard() {
   const compact = useMediaQuery({ query: "(max-width: 640px)" });
   const labelColumns = compact ? 1 : 2;
@@ -56,11 +69,9 @@ export default function Scorecard() {
     hover: "shade",
   } as const;
 
-  const [ruleset, setRuleset] = useState<Ruleset>("Oceania");
-  const [playerCount, setPlayerCount] = useState(4);
-  const [allPlayers, setAllPlayers] = useState<Player[]>(() =>
-    Array.from({ length: MAX_PLAYERS }, () => ({ name: "", scores: {} }))
-  );
+  const [ruleset, setRuleset] = useRuleset();
+  const [playerCount, setPlayerCount] = usePlayerCount();
+  const [allPlayers, setAllPlayers] = usePlayers();
   const players = allPlayers.slice(0, playerCount);
   const extraRows = EXTRA_ROWS[ruleset];
   const groups = extraRows.length
